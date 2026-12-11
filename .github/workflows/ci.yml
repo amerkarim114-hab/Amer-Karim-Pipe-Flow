@@ -1,0 +1,52 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install --upgrade pip pytest
+      - name: Test suite
+        run: python -m pytest -q
+      - name: CLI smoke test
+        run: |
+          python -m pipeflow --diameter 0.05 --length 20 --flow 0.002 --roughness 0.000045 --json > out.json
+          python - <<'PY'
+          import json
+          d = json.load(open("out.json"))
+          assert d["status"] == "ok", d
+          assert d["g"] == 9.8, d["g"]
+          assert d["regime"] == "turbulent", d["regime"]
+          assert abs(d["total_head"] - (d["major_head"] + d["minor_head"])) < 1e-12
+          print("cli ok")
+          PY
+      - name: Bad input is rejected
+        run: |
+          if python -m pipeflow --diameter -1 --length 10 --flow 0.001; then
+            echo "negative diameter was accepted"; exit 1
+          fi
+          echo "rejection ok"
+      - name: Demo data comes from the solver
+        run: |
+          python tools/gen_demo.py
+          python - <<'PY'
+          import json
+          d = json.load(open("demo_data.json"))
+          assert len(d["cases"]) == 6, len(d["cases"])
+          for c in d["cases"]:
+              assert c["result"]["total_head"] >= 0
+          print("demo ok")
+          PY

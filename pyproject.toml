@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amer-karim-pipe-flow"
+version = "1.0.0"
+description = "Darcy-Weisbach pipe hydraulics: friction factor, head loss, pump power. By Amer Karim"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Amer Karim"}]
+keywords = ["hydraulics", "engineering", "fluid-mechanics", "colebrook"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+pipeflow = "pipeflow.cli:main"
+
+[tool.setuptools]
+packages = ["pipeflow"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

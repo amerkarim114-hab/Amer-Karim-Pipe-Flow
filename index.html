@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Amer Karim Pipe Flow</title>
+<meta name="description" content="Amer Karim Pipe Flow: Reynolds number, Colebrook friction factor, Darcy-Weisbach head loss, minor losses and pump power for water pipes.">
+<style>
+  :root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8fb;--accent:#0e7490;--major:#0e7490;--minor:#b45309}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic",sans-serif}
+  .wrap{max-width:1080px;margin:0 auto}
+  header{padding:28px 20px 18px;background:linear-gradient(180deg,#fff,#f7f8fb);border-bottom:1px solid var(--line)}
+  .brand b{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:6px 0 4px;font-size:34px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:0}
+  main{padding:22px 20px 40px}
+  .strip{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 22px}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:880px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(17,24,39,.04)}
+  .card h2{margin:0;font-size:19px}
+  .card .ar{color:var(--muted);font-size:14px;margin:2px 0 12px}
+  .row{display:flex;justify-content:space-between;font-size:14px;padding:4px 0;border-bottom:1px solid #f3f4f6}
+  .row span:last-child{font-variant-numeric:tabular-nums;font-weight:600}
+  .bar{height:26px;display:flex;border-radius:8px;overflow:hidden;margin:12px 0 6px;background:#f3f4f6}
+  .bar div{height:100%}
+  .legend{font-size:12.5px;color:var(--muted);display:flex;gap:14px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+  .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#ecfeff;color:#155e75;font-weight:600}
+  footer{border-top:1px solid var(--line);margin-top:30px;padding-top:16px;color:var(--muted);font-size:13px}
+  code{background:#eef0f6;border-radius:5px;padding:1px 5px;font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="brand"><b>Amer Karim</b> <span style="color:#9ca3af">/</span> <span style="font-size:14px;color:var(--muted)">engineering tools</span></div>
+  <h1>Pipe Flow</h1>
+  <p class="sub"><span style="font-size:17px;color:#374151">حساب فقد الضغط في المواسير</span> · Reynolds, Colebrook friction factor, Darcy-Weisbach head loss and pump power</p>
+</div></header>
+<main class="wrap">
+  <div class="strip" id="strip"></div>
+  <div class="grid" id="grid"><p class="sub">Loading the solver output…</p></div>
+  <footer>Every figure comes from <code>pipeflow.core.solve_pipe</code> through <code>tools/gen_demo.py</code>.
+    g = 9.8 m/s². Built by <b>Amer Karim</b> · MIT License ·
+    <a href="https://github.com/amerkarim114-hab/Amer-Karim-Pipe-Flow">source</a></footer>
+</main>
+<script>
+const num = v => (typeof v === "number" && Number.isFinite(v) ? v : 0);
+const f = (v, d = 2) => (Math.abs(num(v)) < 5e-10 ? 0 : num(v)).toFixed(d);
+function card(c) {
+  const r = c.result;
+  const total = Math.max(num(r.total_head), 1e-9);
+  const share = Math.min(100, 100 * num(r.major_head) / total);
+  const rows = [
+    ["velocity", f(r.velocity, 3) + " m/s"],
+    ["Reynolds", f(r.reynolds, 0) + " (" + r.regime + ")"],
+    ["relative roughness", num(r.relative_roughness).toExponential(2)],
+    ["friction factor f", f(r.friction_factor, 5)],
+    ["friction head", f(r.major_head, 3) + " m"],
+    ["minor head", f(r.minor_head, 3) + " m"],
+    ["total head", f(r.total_head, 3) + " m"],
+    ["pressure drop", f(r.pressure_drop / 1000, 2) + " kPa"],
+  ];
+  if (c.pump_power) rows.push(["pump power at 70%", f(c.pump_power, 0) + " W"]);
+  return `<article class="card">
+    <h2>${c.name} <span class="tag">${r.regime}</span></h2>
+    <p class="ar">${c.arabic} · D ${f(c.diameter * 1000, 0)} mm · L ${f(c.length, 1)} m · Q ${f(c.flow_rate * 1000, 2)} L/s</p>
+    <div class="bar"><div style="width:${share.toFixed(1)}%;background:var(--major)"></div><div style="width:${(100 - share).toFixed(1)}%;background:var(--minor)"></div></div>
+    <div class="legend"><span><i class="dot" style="background:var(--major)"></i>friction ${share.toFixed(0)}%</span>
+      <span><i class="dot" style="background:var(--minor)"></i>minor losses ${(100 - share).toFixed(0)}%</span></div>
+    ${rows.map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join("")}
+  </article>`;
+}
+fetch("demo_data.json").then(r => r.json()).then(d => {
+  const cases = d.cases || [];
+  const worst = cases.reduce((a, c) => Math.max(a, c.result.total_head), 0);
+  const turb = cases.filter(c => c.result.regime === "turbulent").length;
+  document.getElementById("strip").innerHTML = [
+    `<span class="chip">cases <b>${cases.length}</b></span>`,
+    `<span class="chip">turbulent <b>${turb}</b></span>`,
+    `<span class="chip">largest total head <b>${f(worst, 2)}</b> m</span>`,
+    `<span class="chip">fluid <b>${d.fluid}</b></span>`,
+  ].join("");
+  document.getElementById("grid").innerHTML = cases.map(card).join("");
+  document.getElementById("grid").insertAdjacentHTML("afterend",
+    `<p class="sub" style="margin-top:16px;font-size:13px">Generated ${d.generated_at} from ${d.source}.</p>`);
+}).catch(e => {
+  document.getElementById("grid").innerHTML = `<p class="sub">The data file did not load (${e.message}).</p>`;
+});
+</script>
+</body>
+</html>

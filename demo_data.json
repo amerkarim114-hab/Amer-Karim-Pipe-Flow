@@ -1,0 +1,179 @@
+{
+  "project": "Amer Karim Pipe Flow",
+  "generated_by": "tools/gen_demo.py",
+  "generated_at": "2026-12-11T10:02:33+00:00",
+  "source": "pipeflow.core.solve_pipe (Python)",
+  "fluid": "water at 20 C",
+  "cases": [
+    {
+      "name": "House supply line",
+      "arabic": "\u062e\u0637 \u062a\u063a\u0630\u064a\u0629 \u0645\u0646\u0632\u0644\u064a",
+      "diameter": 0.025,
+      "length": 18.0,
+      "flow_rate": 0.00025,
+      "roughness": 1.5e-06,
+      "pump_head": 12.0,
+      "result": {
+        "fluid": "water at 20 C",
+        "diameter": 0.025,
+        "length": 18.0,
+        "flow_rate": 0.00025,
+        "velocity": 0.5092958178940651,
+        "reynolds": 12684.108917710972,
+        "regime": "turbulent",
+        "relative_roughness": 6e-05,
+        "friction_factor": 0.02912684025169573,
+        "major_head": 0.2775300531781788,
+        "minor_head": 0.1243976001616947,
+        "total_head": 0.4019276533398735,
+        "pressure_drop": 3931.8009989258453,
+        "loss_coefficients": {
+          "elbow x4": 3.6,
+          "tee": 1.8,
+          "valve": 4.0
+        }
+      },
+      "pump_power": 41.924400000000006
+    },
+    {
+      "name": "Garden hose",
+      "arabic": "\u062e\u0631\u0637\u0648\u0645 \u062d\u062f\u064a\u0642\u0629",
+      "diameter": 0.012,
+      "length": 15.0,
+      "flow_rate": 0.00015,
+      "roughness": 7e-06,
+      "pump_head": 5.0,
+      "result": {
+        "fluid": "water at 20 C",
+        "diameter": 0.012,
+        "length": 15.0,
+        "flow_rate": 0.00015,
+        "velocity": 1.3262911924324612,
+        "reynolds": 15855.136147138715,
+        "regime": "turbulent",
+        "relative_roughness": 0.0005833333333333333,
+        "friction_factor": 0.028522502037331653,
+        "major_head": 3.199774202433472,
+        "minor_head": 0.17949472725754284,
+        "total_head": 3.3792689296910146,
+        "pressure_drop": 33057.22520705219,
+        "loss_coefficients": {
+          "nozzle": 2.0
+        }
+      },
+      "pump_power": 10.481100000000001
+    },
+    {
+      "name": "Main riser",
+      "arabic": "\u0639\u0645\u0648\u062f \u0631\u0626\u064a\u0633\u064a",
+      "diameter": 0.08,
+      "length": 30.0,
+      "flow_rate": 0.006,
+      "roughness": 4.5e-05,
+      "pump_head": 20.0,
+      "result": {
+        "fluid": "water at 20 C",
+        "diameter": 0.08,
+        "length": 30.0,
+        "flow_rate": 0.006,
+        "velocity": 1.1936620731892151,
+        "reynolds": 95130.81688283231,
+        "regime": "turbulent",
+        "relative_roughness": 0.0005625000000000001,
+        "friction_factor": 0.020709155544155353,
+        "major_head": 0.5645473543438273,
+        "minor_head": 0.1453907290786097,
+        "total_head": 0.709938083422437,
+        "pressure_drop": 6944.869909748311,
+        "loss_coefficients": {
+          "elbow x2": 1.8,
+          "gate valve": 0.2
+        }
+      },
+      "pump_power": 1676.976
+    },
+    {
+      "name": "Laboratory tube",
+      "arabic": "\u0623\u0646\u0628\u0648\u0628 \u0645\u0639\u0645\u0644",
+      "diameter": 0.008,
+      "length": 1.2,
+      "flow_rate": 2e-05,
+      "roughness": 0.0,
+      "pump_head": null,
+      "result": {
+        "fluid": "water at 20 C",
+        "diameter": 0.008,
+        "length": 1.2,
+        "flow_rate": 2e-05,
+        "velocity": 0.39788735772973843,
+        "reynolds": 3171.027229427744,
+        "regime": "transitional",
+        "relative_roughness": 0.0,
+        "friction_factor": 0.042787785721328395,
+        "major_head": 0.05184122801402719,
+        "minor_head": 0.0,
+        "total_head": 0.05184122801402719,
+        "pressure_drop": 507.1295552752991,
+        "loss_coefficients": {}
+      }
+    },
+    {
+      "name": "Irrigation line",
+      "arabic": "\u062e\u0637 \u0631\u064a",
+      "diameter": 0.05,
+      "length": 120.0,
+      "flow_rate": 0.0015,
+      "roughness": 6e-05,
+      "pump_head": 15.0,
+      "result": {
+        "fluid": "water at 20 C",
+        "diameter": 0.05,
+        "length": 120.0,
+        "flow_rate": 0.0015,
+        "velocity": 0.7639437268410976,
+        "reynolds": 38052.32675313291,
+        "regime": "turbulent",
+        "relative_roughness": 0.0012,
+        "friction_factor": 0.025482183272442133,
+        "major_head": 1.8210192774734382,
+        "minor_head": 0.3096706216791123,
+        "total_head": 2.1306898991525505,
+        "pressure_drop": 20843.175641873946,
+        "loss_coefficients": {
+          "strainer": 5.0,
+          "elbow x6": 5.4
+        }
+      },
+      "pump_power": 314.43300000000005
+    },
+    {
+      "name": "Fire main",
+      "arabic": "\u062e\u0637 \u062d\u0631\u064a\u0642",
+      "diameter": 0.1,
+      "length": 60.0,
+      "flow_rate": 0.015,
+      "roughness": 0.00015,
+      "pump_head": 45.0,
+      "result": {
+        "fluid": "water at 20 C",
+        "diameter": 0.1,
+        "length": 60.0,
+        "flow_rate": 0.015,
+        "velocity": 1.9098593171027438,
+        "reynolds": 190261.63376566456,
+        "regime": "turbulent",
+        "relative_roughness": 0.0014999999999999998,
+        "friction_factor": 0.022853638537639016,
+        "major_head": 2.5518391058583143,
+        "minor_head": 0.6141304396280471,
+        "total_head": 3.1659695454863614,
+        "pressure_drop": 30970.653842983964,
+        "loss_coefficients": {
+          "butterfly valve": 0.6,
+          "elbow x3": 2.7
+        }
+      },
+      "pump_power": 9432.99
+    }
+  ]
+}
